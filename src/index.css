@@ -11,3 +11,93 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/* Responsive layout and centering for QR page */
+.qr-app-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Two columns desktop */
+.qr-left {
+  flex: 1;
+  min-width: 320px;
+}
+
+/* Right column fixed width but responsive */
+.qr-right {
+  width: 360px;
+  box-sizing: border-box;
+}
+
+/* Make form controls and preview centered */
+.qr-right .preview,
+.qr-left .card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Buttons on desktop inline */
+.qr-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* mobile: stack everything, center content */
+@media (max-width: 900px) {
+  .qr-app-wrap {
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+  }
+  .qr-left, .qr-right {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .row2 {
+    display: grid !important;
+    grid-template-columns: 1fr !important; /* stack fields */
+    gap: 12px;
+  }
+
+  /* Buttons become full width for easier tapping */
+  .qr-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+  .qr-controls .btn {
+    width: 100% !important;
+  }
+
+  /* increase tap targets and readable font sizes */
+  input[type="text"], input[type="email"], input[type="tel"], select {
+    padding: 12px !important;
+    font-size: 15px !important;
+  }
+
+  .preview .qr-box {
+    margin: 0 auto;
+  }
+
+  /* center the payload box and reduce its font-size on small screens */
+  .payload-box {
+    font-size: 13px;
+  }
+}
+
+/* very small phones: slightly reduce QR preview size and spacing */
+@media (max-width: 420px) {
+  .qr-right { max-width: 360px; padding: 12px; }
+  .preview .qr-box { padding: 10px; }
+  .btn { padding: 12px 14px; font-size: 15px; }
+}
